@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intention to Apply Scale｜應徵意願量表</title>
+<style>
+  :root {
+    --bg: #F2F5F7;
+    --surface: #FFFFFF;
+    --ink: #1B2A35;
+    --muted: #55677A;
+    --line: #CBD6DE;
+    --accent: #0F6E75;
+    --accent-ink: #FFFFFF;
+    --accent-soft: #DCEEF0;
+    --warn: #A33A24;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F171D;
+      --surface: #18232B;
+      --ink: #E8EEF2;
+      --muted: #9FB1C0;
+      --line: #2F414E;
+      --accent: #4FC3CB;
+      --accent-ink: #08262A;
+      --accent-soft: #16383C;
+      --warn: #F0907B;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 20px;
+  }
+  h1 { font-size: 1.35rem; line-height: 1.35; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 22px 0 6px; }
+  p { margin: 8px 0; }
+  .en { color: var(--muted); font-size: 0.94rem; }
+  ul { padding-left: 1.2rem; margin: 6px 0; }
+  li { margin: 4px 0; }
+  .source { font-size: 0.86rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 22px; padding-top: 14px; }
+  .actions { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 10px;
+    border: 1.5px solid var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+    padding: 12px 18px;
+    min-height: 48px;
+  }
+  button.primary { background: var(--accent); color: var(--accent-ink); }
+  button:disabled { opacity: 0.4; cursor: not-allowed; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .hidden { display: none !important; }
+
+  .progress-wrap { margin-bottom: 14px; }
+  .progress-text { font-size: 0.9rem; color: var(--muted); display: flex; justify-content: space-between; }
+  .bar { height: 6px; background: var(--line); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+  .instruction { background: var(--accent-soft); border-radius: 10px; padding: 12px 14px; font-size: 0.92rem; margin-bottom: 20px; }
+  .question { font-size: 1.15rem; line-height: 1.5; margin: 0 0 22px; font-weight: 600; }
+  .scale { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .scale button {
+    padding: 0;
+    min-height: 54px;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .scale button[aria-checked="true"] { background: var(--accent); color: var(--accent-ink); }
+  .ends { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+  .ends span:last-child { text-align: right; }
+  .nav { display: flex; gap: 10px; margin-top: 26px; }
+  .nav button { flex: 1; }
+
+  .score-box { text-align: center; padding: 18px 0 6px; }
+  .score-num { font-size: 3.2rem; font-weight: 700; line-height: 1.1; color: var(--accent); }
+  .score-range { color: var(--muted); font-size: 0.92rem; }
+  .status { font-size: 0.9rem; margin-top: 18px; padding: 10px 12px; border-radius: 8px; background: var(--accent-soft); }
+  .status.err { color: var(--warn); background: transparent; border: 1px solid var(--warn); }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- 說明與同意頁 -->
+  <section id="screen-consent" class="card">
+    <h1>應徵意願量表</h1>
+    <p class="en" style="margin-top:0">Intention to Apply Scale</p>
+
+    <h2>研究說明 About this survey</h2>
+    <p>這是一份課程期末報告使用的簡短測驗，共 5 題，約需 1 分鐘。</p>
+    <p class="en">This is a short survey for a course final report. It has 5 questions and takes about 1 minute.</p>
+
+    <h2>我們會收集什麼 What we collect</h2>
+    <ul>
+      <li>你對 5 題的作答內容<br><span class="en">Your answers to the 5 questions</span></li>
+      <li>作答時間（送出的時間與花費秒數）<br><span class="en">Time of submission and time spent</span></li>
+      <li>系統自動產生的匿名編號<br><span class="en">An anonymous ID generated automatically</span></li>
+    </ul>
+    <p>我們<strong>不會</strong>收集姓名、學號、Email 或電話。</p>
+    <p class="en">We do <strong>not</strong> collect your name, student ID, email or phone number.</p>
+
+    <h2>自願參與 Voluntary</h2>
+    <p>參加完全自願。作答中途關閉頁面，不會送出任何資料。資料只用於本課程的小組報告。</p>
+    <p class="en">Participation is voluntary. If you close the page before finishing, nothing is sent. Data is used only for this course report.</p>
+
+    <p class="source">
+      量表來源 Scale source：Highhouse, S., Lievens, F., &amp; Sinar, E. F. (2003). Measuring attraction to organizations. <em>Educational and Psychological Measurement, 63</em>(6), 986–1001.<br>
+      小組報告論文 Group report paper：Luo, Zhang, &amp; Mu (2025). <em>Humanities and Social Sciences Communications, 12</em>, 1278.
+    </p>
+
+    <div class="actions">
+      <button id="btn-agree" class="primary" type="button">同意並開始 I agree and start</button>
+      <button id="btn-decline" type="button">不同意 I do not agree</button>
+    </div>
+  </section>
+
+  <!-- 不同意頁 -->
+  <section id="screen-declined" class="card hidden">
+    <h1>謝謝你的時間</h1>
+    <p>你沒有同意，所以我們沒有收集任何資料。你可以關閉這個頁面。</p>
+    <p class="en">Thank you for your time. You did not agree, so no data was collected. You may close this page.</p>
+  </section>
+
+  <!-- 題目頁 -->
+  <section id="screen-question" class="hidden">
+    <div class="progress-wrap">
+      <div class="progress-text"><span id="progress-label"></span></div>
+      <div class="bar" aria-hidden="true"><div id="progress-bar"></div></div>
+    </div>
+    <div class="card">
+      <div class="instruction">
+        請想一家你可能會應徵的公司，針對這家公司，選出你對每一句話的同意程度。<br>
+        <span class="en">Think of a company you might apply to. For this company, choose how much you agree with each statement.</span>
+      </div>
+      <p id="question-text" class="question"></p>
+      <div id="scale" class="scale" role="radiogroup" aria-labelledby="question-text"></div>
+      <div class="ends">
+        <span>1 = Strongly disagree<br>非常不同意</span>
+        <span>7 = Strongly agree<br>非常同意</span>
+      </div>
+      <div class="nav">
+        <button id="btn-back" type="button">上一題 Back</button>
+        <button id="btn-next" class="primary" type="button" disabled>下一題 Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 結束頁 -->
+  <section id="screen-finish" class="card hidden">
+    <h1>作答完成，謝謝你</h1>
+    <p class="en" style="margin-top:0">Thank you for completing the survey.</p>
+    <div class="score-box">
+      <div class="score-num" id="score-num"></div>
+      <div class="score-range">你的總分 Your total score（5–35）</div>
+    </div>
+    <p id="score-text"></p>
+    <p id="score-text-en" class="en"></p>
+    <p class="en">總分是 5 題相加，分數越高代表應徵意願越強。這只是課堂練習用的參考，不是正式的評估。<br>
+      The total is the sum of the 5 items. A higher score means a stronger intention to apply. This is for class use only, not a formal assessment.</p>
+    <div id="status" class="status" role="status"></div>
+    <div class="actions">
+      <button id="btn-retry" type="button" class="hidden">重新送出 Try sending again</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // 部署 Google Apps Script 後，把「網路應用程式網址」貼在引號中
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEYvL8AbIzPZLEyPRrc1zl-mCG5XJF_bHZ2N8ODpQh57-xnvV7tZ9OOz4nOkK2MZGw/exec";
+
+  var ITEMS = [
+    "I would accept a job offer from this company.",
+    "I would make this company one of my first choices as an employer.",
+    "If this company invited me for a job interview, I would go.",
+    "I would exert a great deal of effort to work for this company.",
+    "I would recommend this company to a friend looking for a job."
+  ];
+
+  var answers = new Array(ITEMS.length).fill(null);
+  var index = 0;
+  var startedAt = 0;
+  var anonymousId = "";
+  var sent = false;
+  var sending = false;
+  var payload = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function show(name) {
+    ["consent", "declined", "question", "finish"].forEach(function (s) {
+      $("screen-" + s).classList.toggle("hidden", s !== name);
+    });
+    window.scrollTo(0, 0);
+  }
+
+  function makeId() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var a = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(a);
+    else for (var i = 0; i < 16; i++) a[i] = Math.floor(Math.random() * 256);
+    return Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("");
+  }
+
+  function buildScale() {
+    var box = $("scale");
+    for (var v = 1; v <= 7; v++) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", "false");
+      b.setAttribute("aria-label", String(v));
+      b.dataset.value = String(v);
+      b.textContent = String(v);
+      b.addEventListener("click", onPick);
+      box.appendChild(b);
+    }
+  }
+
+  function onPick(e) {
+    answers[index] = parseInt(e.currentTarget.dataset.value, 10);
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    var n = ITEMS.length;
+    $("progress-label").textContent = "第 " + (index + 1) + " 題 / 共 " + n + " 題　Question " + (index + 1) + " of " + n;
+    $("progress-bar").style.width = (index / n * 100) + "%";
+    $("question-text").textContent = (index + 1) + ". " + ITEMS[index];
+    var btns = $("scale").children;
+    for (var i = 0; i < btns.length; i++) {
+      var on = answers[index] === i + 1;
+      btns[i].setAttribute("aria-checked", on ? "true" : "false");
+    }
+    $("btn-back").disabled = index === 0;
+    var last = index === n - 1;
+    $("btn-next").textContent = last ? "送出 Submit" : "下一題 Next";
+    $("btn-next").disabled = answers[index] === null;
+  }
+
+  function total() {
+    return answers.reduce(function (a, b) { return a + b; }, 0);
+  }
+
+  function describe(score) {
+    if (score <= 14) {
+      return ["分數偏低：你對這家公司的應徵意願目前不高。", "Lower range: your intention to apply to this company is currently not strong."];
+    }
+    if (score <= 25) {
+      return ["分數中等：你對這家公司有一些應徵意願，但還在考慮。", "Middle range: you have some intention to apply to this company, but you are still thinking about it."];
+    }
+    return ["分數偏高：你對這家公司的應徵意願很強。", "Higher range: you have a strong intention to apply to this company."];
+  }
+
+  function setStatus(text, isErr) {
+    var s = $("status");
+    s.textContent = text;
+    s.classList.toggle("err", !!isErr);
+  }
+
+  function send() {
+    if (sent || sending) return;
+    if (SCRIPT_URL.indexOf("https://script.google.com/") !== 0) {
+      setStatus("（測試模式：尚未設定資料接收網址，作答沒有送出。）Test mode: no receiving URL set, nothing was sent.", true);
+      return;
+    }
+    sending = true;
+    $("btn-retry").classList.add("hidden");
+    setStatus("正在送出作答… Sending your answers…", false);
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function () {
+      sent = true;
+      sending = false;
+      setStatus("你的作答已送出。Your answers have been sent.", false);
+    }).catch(function () {
+      sending = false;
+      setStatus("送出失敗，請確認網路後按「重新送出」。Sending failed. Check your connection and try again.", true);
+      $("btn-retry").classList.remove("hidden");
+    });
+  }
+
+  function finish() {
+    var score = total();
+    var d = describe(score);
+    $("score-num").textContent = String(score);
+    $("score-text").textContent = d[0];
+    $("score-text-en").textContent = d[1];
+    payload = {
+      anonymousId: anonymousId,
+      answers: answers.slice(),
+      durationSec: Math.min(86400, Math.max(0, Math.round((Date.now() - startedAt) / 1000)))
+    };
+    show("finish");
+    send();
+  }
+
+  $("btn-agree").addEventListener("click", function () {
+    anonymousId = makeId();
+    startedAt = Date.now();
+    index = 0;
+    renderQuestion();
+    show("question");
+  });
+  $("btn-decline").addEventListener("click", function () { show("declined"); });
+  $("btn-back").addEventListener("click", function () {
+    if (index > 0) { index--; renderQuestion(); }
+  });
+  $("btn-next").addEventListener("click", function () {
+    if (answers[index] === null) return;
+    if (index < ITEMS.length - 1) { index++; renderQuestion(); }
+    else finish();
+  });
+  $("btn-retry").addEventListener("click", send);
+
+  buildScale();
+})();
+</script>
+</body>
+</html>
